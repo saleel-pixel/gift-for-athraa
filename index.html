@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هدية خاصة لـ عذراء 🎁</title>
+    <!-- خط عربي أنيق من Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- مكتبة القصاصات الملونة Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            min-height: 100vh;
+            background: radial-gradient(circle at top, #2b1055, #120626, #090314);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+            position: relative;
+        }
+
+        /* خلفية النجوم/القلوب المتطايرة */
+        .floating-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .particle {
+            position: absolute;
+            bottom: -20px;
+            font-size: 20px;
+            opacity: 0;
+            animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8); opacity: 0; }
+            20% { opacity: 0.7; }
+            80% { opacity: 0.7; }
+            100% { transform: translateY(-110vh) scale(1.3); opacity: 0; }
+        }
+
+        /* الحاوية الرئيسية */
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 90%;
+            max-width: 450px;
+            padding: 20px;
+        }
+
+        /* شاشة الهدية الأولى */
+        #giftSection {
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+        .welcome-tag {
+            font-size: 18px;
+            color: #ffb6c1;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        .gift-wrapper {
+            position: relative;
+            display: inline-block;
+            margin: 20px 0;
+        }
+        .glow-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 140px;
+            height: 140px;
+            background: radial-gradient(circle, rgba(233, 69, 96, 0.6), transparent 70%);
+            border-radius: 50%;
+            animation: pulseGlow 2s infinite;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+            50% { transform: translate(-50%, -50%) scale(1.3); opacity: 1; }
+        }
+        .gift-box {
+            position: relative;
+            font-size: 100px;
+            animation: bounceGift 2s ease-in-out infinite;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+        }
+        @keyframes bounceGift {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-15px) rotate(-5deg); }
+            50% { transform: translateY(0) rotate(0deg); }
+            75% { transform: translateY(-10px) rotate(5deg); }
+        }
+        .hint {
+            margin-top: 15px;
+            font-size: 16px;
+            color: #e0e0e0;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 20px;
+            border-radius: 30px;
+            display: inline-block;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: pulseText 1.5s infinite;
+        }
+        @keyframes pulseText {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        /* بطاقة الرسالة بعد الفتح */
+        #messageSection {
+            display: none;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 182, 193, 0.3);
+            border-radius: 25px;
+            padding: 30px 25px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            animation: cardOpen 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes cardOpen {
+            from { opacity: 0; transform: scale(0.5) translateY(50px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .crown {
+            font-size: 40px;
+            margin-bottom: 5px;
+            animation: floatCrown 2.5s ease-in-out infinite;
+        }
+        @keyframes floatCrown {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        h1 {
+            font-size: 30px;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ffd700, #ff6b81, #ffb6c1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+        #typedMessage {
+            font-size: 17px;
+            line-height: 1.9;
+            color: #f8f9fa;
+            min-height: 110px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* زر المفاجأة الثانية */
+        .btn-surprise {
+            background: linear-gradient(45deg, #e94560, #ff6b81);
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            font-size: 16px;
+            font-weight: 700;
+            font-family: 'Cairo', sans-serif;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(233, 69, 96, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: none;
+            margin: 0 auto;
+        }
+        .btn-surprise:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(233, 69, 96, 0.6);
+        }
+
+        /* صندوق المفاجأة الثانية */
+        #secretBox {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 215, 0, 0.12);
+            border: 1px dashed #ffd700;
+            border-radius: 15px;
+            animation: cardOpen 0.5s ease;
+        }
+        #secretBox p {
+            color: #ffd700;
+            font-size: 16px;
+            font-weight: 700;
+        }
+        .sub-note {
+            font-size: 13px !important;
+            color: #ddd !important;
+            font-weight: 400 !important;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="floating-bg" id="floatingBg"></div>
+
+    <div class="container">
+        <!-- القسم الأول: صندوق الهدية -->
+        <div id="giftSection" onclick="openGift()">
+            <div class="welcome-tag">أكو مفاجأة صغيرة تنتظرج ✨</div>
+            <div class="gift-wrapper">
+                <div class="glow-circle"></div>
+                <div class="gift-box">🎁</div>
+            </div>
+            <div><span class="hint">اضغطي على الهدية حتى تفتحيها</span></div>
+        </div>
+
+        <!-- القسم الثاني: الرسالة والأنيميشن -->
+        <div id="messageSection">
+            <div class="crown">👑</div>
+            <h1>عـذراء الغالية</h1>
+            <p id="typedMessage"></p>
+            
+            <button id="surpriseBtn" class="btn-surprise" onclick="showSecret()">اضغطي هنا لمفاجأة ثانية ✨</button>
+            
+            <div id="secretBox">
+                <p>أنتِ تستاهلين كل الخير والفرح بهالدنيا 💖</p>
+                <!-- تقدر تستبدل هذا السطر بكود هدية أو رابط -->
+                <p class="sub-note">أتمنى دائماً تكون الابتسامة ما تفارق وجهج 🌸</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // الرسالة اللي راح تنكتب تلقائياً - تقدر تعدلها براحتك
+        const messageText = "حبيت أسويلج هذه الهدية البسيطة حتى أذكرج إن وجودج مميز ويستاهل كل شي حلو... كل عام وأنتِ بألف خير وصحة وسعادة، ويا رب تتحقق كل أمنياتج وأحلامج 🌟";
+
+        let index = 0;
+
+        // تشغيل تأثير القلوب والنجوم بالخلفية
+        function createParticles() {
+            const bg = document.getElementById('floatingBg');
+            const symbols = ['✨', '💖', '🌸', '⭐', '💜'];
+            for (let i = 0; i < 20; i++) {
+                const span = document.createElement('span');
+                span.classList.add('particle');
+                span.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                span.style.left = Math.random() * 100 + 'vw';
+                span.style.animationDuration = (Math.random() * 5 + 6) + 's';
+                span.style.animationDelay = (Math.random() * 5) + 's';
+                span.style.fontSize = (Math.random() * 14 + 14) + 'px';
+                bg.appendChild(span);
+            }
+        }
+        createParticles();
+
+        // فتح الهدية
+        function openGift() {
+            // إخفاء الصندوق وإظهار البطاقة
+            document.getElementById('giftSection').style.display = 'none';
+            document.getElementById('messageSection').style.display = 'block';
+
+            // إطلاق القصاصات الملونة (Confetti)
+            launchConfetti();
+
+            // بدء الكتابة التلقائية
+            setTimeout(typeWriter, 600);
+        }
+
+        function typeWriter() {
+            if (index < messageText.length) {
+                document.getElementById('typedMessage').innerHTML += messageText.charAt(index);
+                index++;
+                setTimeout(typeWriter, 55); // سرعة الكتابة
+            } else {
+                // إظهار زر المفاجأة الثانية بعد انتهاء الكتابة
+                document.getElementById('surpriseBtn').style.display = 'inline-block';
+            }
+        }
+
+        function showSecret() {
+            document.getElementById('surpriseBtn').style.display = 'none';
+            document.getElementById('secretBox').style.display = 'block';
+            confetti({
+                particleCount: 80,
+                spread: 70,
+                origin: { y: 0.7 }
+            });
+        }
+
+        function launchConfetti() {
+            const duration = 3 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ffd700', '#ff6b81', '#e94560', '#ffffff']
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ffd700', '#ff6b81', '#e94560', '#ffffff']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+    </script>
+
+</body>
+</html>
