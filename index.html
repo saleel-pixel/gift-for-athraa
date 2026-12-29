@@ -13,8 +13,17 @@ main{width:min(720px,90%);margin:auto;padding:24px 0 90px}
 .page.on{display:flex}
 @keyframes in{from{opacity:0;filter:blur(10px);transform:scale(.96)}to{opacity:1;filter:none;transform:none}}
 h1,h2,.ar{font-family:Amiri,serif;color:#f2dfb2}
-h1{font-size:clamp(70px,20vw,120px);margin:0;line-height:1.3;animation:glow 3s ease-in-out infinite alternate}
-@keyframes glow{from{text-shadow:0 0 10px #d9b87533}to{text-shadow:0 0 45px #d9b875aa}}
+h1{
+  font-size:clamp(70px,20vw,120px);
+  margin:0;
+  line-height:1.3;
+  color:#fff8e7;
+  animation:glow 3s ease-in-out infinite alternate;
+}
+@keyframes glow{
+  from{text-shadow:0 0 12px #fff3b055, 0 0 30px #ffd76a33}
+  to{text-shadow:0 0 50px #fff3b0, 0 0 90px #ffd76a, 0 0 130px #ffe89a}
+}
 .ar{font-size:clamp(19px,5vw,24px);line-height:2.1;white-space:pre-line}
 button{font:700 15px Cairo,sans-serif;border:0;border-radius:99px;padding:13px 30px;margin-top:22px;cursor:pointer;color:#160f1b;background:linear-gradient(135deg,#f0d9a7,#b98d50)}
 #env{position:relative;width:190px;height:130px;margin:20px auto;border-radius:10px;background:#7a5640;cursor:pointer;animation:float 3s ease-in-out infinite}
@@ -36,24 +45,17 @@ button{font:700 15px Cairo,sans-serif;border:0;border-radius:99px;padding:13px 3
 #secret>:first-child{margin-top:auto}#secret>:last-child{margin-bottom:auto}
 h1{cursor:pointer;user-select:none}
 
-/* شريط التقدم */
 #progress{position:fixed;top:0;right:0;height:4px;width:0;background:linear-gradient(90deg,#f0d9a7,#b98d50);transition:width .6s ease;z-index:10;box-shadow:0 0 12px #d9b87588}
-
-/* النجوم */
 .star{position:fixed;color:#f2dfb2;pointer-events:none;z-index:1;animation:twinkle 3s ease-in-out infinite alternate;text-shadow:0 0 6px #f2dfb288}
 @keyframes twinkle{from{opacity:.15}to{opacity:.95}}
 
-/* الشهب */
 @keyframes shoot{to{transform:translate(110vw, 40vh); opacity:0}}
 
-/* عدّاد الحكاية */
 #loveTimer{font-size:15px;color:#e8d8b8;margin-top:10px;letter-spacing:0.5px;min-height:20px}
 
-/* القلب */
 #heart{font-size:64px;cursor:pointer;user-select:none;margin-top:24px;transition:transform .15s;display:inline-block}
 #heartCount{font-size:16px;color:#f2dfb2;min-height:24px;margin-top:6px}
 
-/* التوقيع */
 #sign{font-size:20px;color:#f2dfb2;margin-top:30px;min-height:30px;letter-spacing:1px}
 </style>
 </head>
@@ -156,7 +158,6 @@ const SONG = '';
 let timer, ctx, step = 0, audio, music;
 const TOTAL_PAGES = 5;
 
-/* ===== التنقل ===== */
 function show(n) {
   pages.forEach((p, i) => p.classList.toggle('on', i === n));
   scrollTo(0, 0);
@@ -168,7 +169,6 @@ function updateProgress(n) {
   $('progress').style.width = `${((n + 1) / TOTAL_PAGES) * 100}%`;
 }
 
-/* ===== تطاير القلوب ===== */
 function burst() {
   for (let i = 0; i < 22; i++) {
     const e = document.createElement('span');
@@ -180,7 +180,6 @@ function burst() {
   }
 }
 
-/* ===== الموسيقى ===== */
 function note(f, len, vol) {
   const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
   o.frequency.value = f;
@@ -232,7 +231,6 @@ $('mute').onclick = () => {
   } else startMusic();
 };
 
-/* ===== بدء الحكاية ===== */
 $('start').onclick = () => {
   show(1);
   if (!music) startMusic();
@@ -248,7 +246,6 @@ $('start').onclick = () => {
 
 $('next1').onclick = () => show(2);
 
-/* ===== الظرف ===== */
 function openEnv() {
   if (!$('wish').hidden) return;
   $('env').classList.add('open');
@@ -262,7 +259,6 @@ $('env').onkeydown = e => {
 $('next2').onclick = () => show(3);
 $('next3').onclick = () => { show(4); fireworks(); startSign(); };
 
-/* ===== الألبوم ===== */
 PHOTOS.forEach(s => {
   const i = new Image();
   i.src = s;
@@ -270,7 +266,6 @@ PHOTOS.forEach(s => {
   $('album').append(i);
 });
 
-/* ===== الألعاب النارية ===== */
 function fireworks() {
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   for (let b = 0; b < 6; b++) setTimeout(() => {
@@ -290,7 +285,6 @@ function fireworks() {
   }, b * 500);
 }
 
-/* ===== العدّاد التنازلي ===== */
 const NY = new Date(2027, 0, 1).getTime(), early = Date.now() < NY;
 let rang = false;
 
@@ -307,7 +301,6 @@ function tick() {
 tick();
 setInterval(tick, 1000);
 
-/* ===== عدّاد الحكاية 💞 ===== */
 let startTime = null;
 function startLoveTimer(){
   if(startTime) return;
@@ -322,7 +315,6 @@ function loveTick(){
   $('loveTimer').textContent = `صار ${d} يوم و ${h} ساعة و ${m} دقيقة و ${sec} ثانية من الحكاية ♡`;
 }
 
-/* ===== القلب بعدّاد الضغطات ❤️ ===== */
 let hearts = 0;
 function heartPress(e){
   hearts++;
@@ -344,7 +336,6 @@ function heartPress(e){
 $('heart').onclick = heartPress;
 $('heart').onkeydown = e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); heartPress(e); } };
 
-/* ===== التوقيع المتحرك ✍️ ===== */
 const signText = '— من قلبي، لكِ 🤍';
 let si = 0, signStarted = false;
 function startSign(){
@@ -361,7 +352,6 @@ function typeSign(){
   }
 }
 
-/* ===== زر «لا» يهرب ===== */
 let noCount = 0;
 const noTexts = ['لا', 'متأكدة؟', 'فكري مرة ثانية', 'لا لا لا', 'خلاص استسلمي 😅'];
 
@@ -385,7 +375,6 @@ $('yes').onclick = () => {
   fireworks();
 };
 
-/* ===== السر: 3 ضغطات على الاسم ===== */
 let taps = 0, tapTimer;
 document.querySelector('h1').onclick = () => {
   clearTimeout(tapTimer);
@@ -398,7 +387,6 @@ document.querySelector('h1').onclick = () => {
 };
 $('close').onclick = () => $('secret').hidden = true;
 
-/* ===== من البداية ===== */
 $('again').onclick = () => {
   $('wish').hidden = true;
   $('env').classList.remove('open');
@@ -419,7 +407,6 @@ $('again').onclick = () => {
   show(0);
 };
 
-/* ===== النجوم في الخلفية 🌌 ===== */
 (function createStars() {
   const shapes = ['✦', '✧', '⋆', '·'];
   for (let i = 0; i < 45; i++) {
@@ -432,7 +419,6 @@ $('again').onclick = () => {
   }
 })();
 
-/* ===== الشهب 🌠 ===== */
 function shootingStar(){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const s = document.createElement('span');
@@ -443,7 +429,6 @@ function shootingStar(){
 }
 setInterval(shootingStar, 4500);
 
-/* ===== التهيئة ===== */
 updateProgress(0);
 </script>
 </body>
