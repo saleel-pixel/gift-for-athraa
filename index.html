@@ -90,22 +90,16 @@ main{position:relative;z-index:3;width:min(760px,92%);margin:auto;padding:0 0 10
   to{opacity:1;transform:none}
 }
 
+/* ===== الستارة ===== */
 #curtain{
   position:fixed;inset:0;z-index:100;
   background:linear-gradient(180deg,#05040a 0%,#0a0814 100%);
   display:flex;align-items:center;justify-content:center;flex-direction:column;
   transition:opacity 1.5s ease;
   cursor:pointer;
+  padding:20px;
 }
 #curtain.lift{opacity:0;pointer-events:none}
-.c-sub{
-  font-family:'Amiri',serif;
-  font-size:clamp(18px,4.5vw,22px);
-  color:var(--gold-light);
-  letter-spacing:3px;
-  opacity:0;
-  animation:fadeUp 1.6s ease .3s forwards;
-}
 .c-name{
   font-family:'Aref Ruqaa',serif;
   font-size:clamp(80px,22vw,150px);
@@ -114,7 +108,7 @@ main{position:relative;z-index:3;width:min(760px,92%);margin:auto;padding:0 0 10
   margin:10px 0;
   text-shadow:0 0 40px var(--gold-glow);
   opacity:0;
-  animation:fadeUp 2s ease 1s forwards, nameGlow 4s ease-in-out 2.5s infinite;
+  animation:fadeUp 2s ease .3s forwards, nameGlow 4s ease-in-out 1.5s infinite;
 }
 @keyframes nameGlow{
   0%,100%{text-shadow:0 0 40px var(--gold-glow)}
@@ -126,11 +120,11 @@ main{position:relative;z-index:3;width:min(760px,92%);margin:auto;padding:0 0 10
   color:var(--gold);
   letter-spacing:4px;
   opacity:0;
-  animation:fadeUp 1.6s ease 2.6s forwards, hintPulse 2s ease-in-out 3.5s infinite;
+  animation:fadeUp 1.6s ease 2s forwards, hintPulse 2s ease-in-out 3s infinite;
 }
 @keyframes hintPulse{0%,100%{opacity:.6}50%{opacity:1}}
 @keyframes fadeUp{to{opacity:1;transform:none}}
-.c-sub, .c-name, .c-hint{transform:translateY(18px)}
+.c-name, .c-hint{transform:translateY(18px)}
 
 .hero-name{
   font-family:'Aref Ruqaa',serif;
@@ -506,8 +500,8 @@ main{position:relative;z-index:3;width:min(760px,92%);margin:auto;padding:0 0 10
 <div id="stars"></div>
 <div id="progress"></div>
 
+<!-- ===== الستارة ===== -->
 <div id="curtain">
-  <p class="c-sub">بِسْمِ الحُبِّ… نَبْدَأ</p>
   <h1 class="c-name">عذراء</h1>
   <p class="c-hint">اضغطي في أي مكان</p>
 </div>
