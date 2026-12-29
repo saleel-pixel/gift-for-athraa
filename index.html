@@ -28,11 +28,6 @@ button{font:700 15px Cairo,sans-serif;border:0;border-radius:99px;padding:13px 3
 @keyframes up{10%{opacity:.9}to{opacity:0;transform:translateY(-110vh) rotate(60deg)}}
 #mute{position:fixed;bottom:16px;left:16px;margin:0;padding:8px 16px;display:none}
 @media(prefers-reduced-motion:reduce){h1,#env{animation:none}.fx{display:none}}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
-.card{margin:0;min-height:140px;border-radius:18px;padding:12px;border:1px solid #d9b87588;background:linear-gradient(150deg,#2d1d39,#140e1a);color:#f2dfb2;font:700 24px Amiri,serif;box-shadow:0 10px 30px #0008}
-.card:last-child{grid-column:1/-1}
-.card.flip{animation:flip .6s;background:linear-gradient(150deg,#f0d9a7,#b98d50);color:#22142a;font-size:19px;line-height:1.8}
-@keyframes flip{from{transform:rotateY(90deg)}}
 #count{font-size:22px;color:#f2dfb2}
 #album img{display:block;width:100%;border:6px solid #f2dfb2;border-radius:8px;margin:14px 0}
 .spark{position:fixed;width:6px;height:6px;border-radius:50%;pointer-events:none}
@@ -72,15 +67,7 @@ h1{cursor:pointer;user-select:none}
 </section>
 
 <section class="page">
-  <h2>أشياء أحبها بيج</h2>
-  <p>اضغطي على كل بطاقة</p>
-  <div class="cards">
-    <button class="card" data-t="ضحكتج تخلي اليوم كله أحلى">ضحكتج</button>
-    <button class="card" data-t="عيونج أحب أضيع بيهن">عيونج</button>
-    <button class="card" data-t="صوتج أرتاح من أسمعه">صوتج</button>
-    <button class="card" data-t="قلبج طيب وحنين مثل ما هو">قلبج</button>
-    <button class="card" data-t="كلشي بيج أحبه، حتى التفاصيل الصغيرة">وكلشي بيج ♡</button>
-  </div>
+  <h2 class="final"><span>أكثر شي أحبه بيج</span><span style="animation-delay:1.2s">هو ضحكتج ♡</span></h2>
   <div id="album"></div>
   <button id="next3">آخر صفحة ✨</button>
 </section>
@@ -138,7 +125,6 @@ $('env').onclick=openEnv;
 $('env').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnv()}};
 $('next2').onclick=()=>show(3);
 $('next3').onclick=()=>{show(4);fireworks()};
-document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{if(c.classList.contains('flip'))return;c.textContent=c.dataset.t;c.classList.add('flip')});
 PHOTOS.forEach(s=>{const i=new Image();i.src=s;i.alt='ذكرى';$('album').append(i)});
 function fireworks(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let b=0;b<6;b++)setTimeout(()=>{const x=15+Math.random()*70,y=10+Math.random()*45,col=['#f2dfb2','#e58ab5','#b595ee'][b%3];for(let i=0;i<28;i++){const s=document.createElement('i'),a=i/28*6.283;s.className='spark';s.style.cssText=`left:${x}vw;top:${y}vh;background:${col}`;document.body.append(s);s.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*110}px,${Math.sin(a)*110+40}px)`,opacity:0}],{duration:1400,easing:'ease-out'}).onfinish=()=>s.remove()}},b*500)}
 const NY=new Date(2027,0,1).getTime(), early=Date.now()<NY;let rang=false;
