@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>إلى عذراء 🤍</title>
+  <title>كل عام وانتِ بداية عامي الجديد 🤍</title>
   <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
   <style>
     :root {
       --bg: #07090e;
-      --card: rgba(15, 20, 32, 0.72);
+      --card: rgba(15, 20, 32, 0.76);
       --border: rgba(255, 255, 255, 0.14);
       --rose: #ff6b8b;
       --gold: #ffd166;
@@ -28,7 +28,7 @@
       font-family: 'Cairo', sans-serif;
     }
 
-    #rainCanvas {
+    #fxCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -42,21 +42,30 @@
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      background: radial-gradient(circle at 50% 40%, rgba(255,107,139,0.08), rgba(7,9,14,0.88) 78%);
+      background: radial-gradient(circle at 50% 35%, rgba(255,107,139,0.12), rgba(7,9,14,0.92) 82%);
     }
 
-    .music-btn {
+    .top-bar {
       position: fixed;
       top: 16px;
       left: 16px;
+      right: 16px;
       z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .pill-btn {
+      pointer-events: auto;
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 9px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: rgba(15, 20, 32, 0.75);
+      background: rgba(15, 20, 32, 0.8);
       backdrop-filter: blur(12px);
       color: var(--text);
       font-family: 'Cairo', sans-serif;
@@ -64,7 +73,18 @@
       cursor: pointer;
       transition: transform 0.2s, border-color 0.2s;
     }
-    .music-btn:hover { transform: scale(1.04); border-color: rgba(255,107,139,0.5); }
+    .pill-btn:hover { transform: scale(1.04); border-color: rgba(255,107,139,0.5); }
+
+    .year-tag {
+      pointer-events: auto;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(255, 209, 102, 0.14);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      color: var(--gold);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
 
     .screen {
       position: fixed;
@@ -94,7 +114,7 @@
       padding: 28px 22px;
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.68);
       text-align: center;
     }
 
@@ -118,25 +138,10 @@
       -webkit-text-fill-color: transparent;
     }
 
-    .question {
-      font-size: 18px;
-      font-weight: 700;
-      margin: 12px 0 8px;
-      color: #fff;
-    }
+    .question { font-size: 18px; font-weight: 700; margin: 12px 0 8px; color: #fff; }
+    .hint { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; line-height: 1.7; }
 
-    .hint {
-      font-size: 13.5px;
-      color: var(--muted);
-      margin-bottom: 18px;
-      line-height: 1.7;
-    }
-
-    .input-wrap {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
+    .input-wrap { display: flex; gap: 10px; margin-bottom: 10px; }
 
     input[type="text"] {
       flex: 1;
@@ -171,12 +176,7 @@
     }
     .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
 
-    .error-msg {
-      min-height: 22px;
-      font-size: 13.5px;
-      color: #ff8fa3;
-      margin-top: 4px;
-    }
+    .error-msg { min-height: 22px; font-size: 13.5px; color: #ff8fa3; margin-top: 4px; }
 
     .shake { animation: shake 0.38s ease; }
     @keyframes shake {
@@ -205,7 +205,7 @@
     .scratch-stage {
       position: relative;
       width: 100%;
-      height: 235px;
+      height: 225px;
       border-radius: 22px;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.18);
@@ -217,10 +217,7 @@
       padding: 22px;
     }
 
-    .under-reveal {
-      text-align: center;
-      z-index: 1;
-    }
+    .under-reveal { text-align: center; z-index: 1; }
     .under-reveal .rose-ico { font-size: 42px; margin-bottom: 8px; }
     .under-reveal p { font-size: 17px; font-weight: 700; color: #fff; line-height: 1.7; }
     .under-reveal small { color: var(--gold); font-size: 13px; }
@@ -235,10 +232,7 @@
       cursor: grab;
       transition: opacity 0.6s ease;
     }
-    #scratchCanvas.cleared {
-      opacity: 0;
-      pointer-events: none;
-    }
+    #scratchCanvas.cleared { opacity: 0; pointer-events: none; }
 
     .btn-ghost {
       margin-top: 14px;
@@ -252,86 +246,81 @@
       cursor: pointer;
     }
 
-    /* شاشة الرسالة */
-    .letter-card {
-      max-width: 470px;
-      text-align: right;
-      padding: 32px 24px;
-    }
-
-    .chat-preview {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 18px;
-      padding: 12px 14px;
-      margin-bottom: 20px;
-      font-size: 13.5px;
+    /* شاشة المعايدة النهائية فقط */
+    .final-card {
+      padding: 40px 24px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-    }
-    .bubble-me {
-      align-self: flex-start;
-      background: rgba(255, 107, 139, 0.22);
-      border: 1px solid rgba(255, 107, 139, 0.35);
-      padding: 7px 12px;
-      border-radius: 14px 14px 4px 14px;
-      color: #ffe5ec;
-    }
-    .bubble-her {
-      align-self: flex-end;
-      background: rgba(255, 255, 255, 0.1);
-      padding: 7px 12px;
-      border-radius: 14px 14px 14px 4px;
-      color: #dce3f0;
+      align-items: center;
+      gap: 16px;
     }
 
-    .letter-line {
+    .halo {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      background: radial-gradient(circle, rgba(255, 209, 102, 0.24), rgba(255, 107, 139, 0.08));
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      box-shadow: 0 0 36px rgba(255, 107, 139, 0.25);
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .final-quote {
       font-family: 'Aref Ruqaa', 'Cairo', serif;
-      font-size: 22px;
-      line-height: 1.95;
-      color: #fff;
-      min-height: 125px;
-      margin-bottom: 16px;
-      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.65);
-    }
-
-    .wish-2027 {
+      font-size: 30px;
+      line-height: 1.75;
+      color: var(--gold);
+      text-shadow: 0 0 26px rgba(255, 209, 102, 0.35);
       opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.9s ease, transform 0.9s ease;
-      padding: 16px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, rgba(255, 209, 102, 0.14), rgba(255, 107, 139, 0.14));
-      border: 1px solid rgba(255, 209, 102, 0.35);
-      font-size: 16px;
-      line-height: 1.85;
-      color: #fff6df;
+      transform: translateY(14px) scale(0.96);
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .wish-2027.show {
+    .final-quote.show {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
     }
 
-    .replay-btn {
-      margin-top: 18px;
-      width: 100%;
+    .sub-name {
+      font-size: 14px;
+      color: var(--muted);
+      letter-spacing: 0.5px;
     }
+
+    .actions-row {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      margin-top: 8px;
+    }
+    .actions-row .btn-primary { flex: 1; }
+    .actions-row .btn-ghost { margin-top: 0; padding: 12px 14px; border-radius: 16px; }
   </style>
 </head>
 <body>
-  <canvas id="rainCanvas"></canvas>
+  <canvas id="fxCanvas"></canvas>
   <div class="vignette"></div>
 
-  <button class="music-btn" id="musicToggle" onclick="toggleMusic()" aria-label="تشغيل أو كتم الموسيقى">
-    <span id="musicIcon">🎵</span>
-    <span id="musicLabel">تشغيل الموسيقى</span>
-  </button>
+  <div class="top-bar">
+    <button class="pill-btn" id="musicToggle" onclick="toggleMusic()">
+      <span id="musicIcon">🎵</span>
+      <span id="musicLabel">تشغيل الموسيقى</span>
+    </button>
+    <div class="year-tag">✨ 2027</div>
+  </div>
 
-  <!-- 1. شاشة القفل بكلمة سر -->
+  <!-- 1. القفل -->
   <section class="screen active" id="lockScreen">
     <div class="glass-card" id="lockCard">
-      <div class="badge">قفل خاص لـ عذراء 🔐</div>
+      <div class="badge">معايدة رأس السنة لـ عذراء 🎆</div>
       <h1>قبل لا تفتحين الهدية</h1>
       <p class="question">شنو أكثر شي تحبينه؟</p>
       <p class="hint">تلميح: شي يذبل بس عطره يبقى... ودايماً يليق بيج 🌹</p>
@@ -344,99 +333,129 @@
     </div>
   </section>
 
-  <!-- 2. شاشة بطاقة الخدش -->
+  <!-- 2. بطاقة الخدش -->
   <section class="screen" id="scratchScreen">
     <div class="glass-card">
       <div class="badge">صح.. الورد يليق بيج 🌹</div>
       <h1>امسحي الشاشة</h1>
-      <p class="hint">حرّكي إصبعج فوق البطاقة حتى تطلع المفاجأة</p>
+      <p class="hint">حرّكي إصبعج فوق البطاقة حتى تطلع المعايدة</p>
 
       <div class="scratch-percent" id="scratchPercent">0%</div>
 
       <div class="scratch-stage">
         <div class="under-reveal">
-          <div class="rose-ico">🌧️🌹</div>
-          <p>ما قدرت أوفي بوعدي إني أبقى بس صديق...</p>
-          <small>الرسالة الكاملة تنفتح الآن ✨</small>
+          <div class="rose-ico">🎆🌹</div>
+          <p>كل عام وانتِ بداية عامي الجديد</p>
+          <small>اسحبي أو اضغطي للكشف ✨</small>
         </div>
         <canvas id="scratchCanvas"></canvas>
       </div>
 
-      <button class="btn-ghost" onclick="revealNow()">كشف الرسالة مباشرة</button>
+      <button class="btn-ghost" onclick="revealNow()">كشف مباشرة</button>
     </div>
   </section>
 
-  <!-- 3. شاشة الرسالة النهائية -->
-  <section class="screen" id="letterScreen">
-    <div class="glass-card letter-card">
-      <div class="chat-preview">
-        <div class="bubble-me">عذراء، تذكرين من كتلج نبقى بس أصدقاء؟</div>
-        <div class="bubble-her">إي، خير؟</div>
-        <div class="bubble-me">ما قدرت أوفي بوعدي 🤍</div>
+  <!-- 3. الشاشة النهائية -->
+  <section class="screen" id="finalScreen">
+    <div class="glass-card final-card">
+      <div class="halo">🌹</div>
+      <div class="sub-name">إلى عذراء • 2027</div>
+      <div class="final-quote" id="finalQuote">
+        كل عام وانتِ بداية عامي الجديد ✨
       </div>
 
-      <div class="letter-line" id="typedLetter"></div>
-
-      <div class="wish-2027" id="wishBox">
-        ما عندي أمنية بـ <strong>2027</strong> غير إن كل سنة تبدي وانتِ وياي وتنتهي وانتِ بعدج يمي... مو بس هالسنة، <strong>كل العمر</strong> ❤️
+      <div class="actions-row">
+        <button class="btn-primary" id="copyBtn" onclick="copyGreeting()">نسخ المعايدة 📋</button>
+        <button class="btn-ghost" onclick="replayGift()">إعادة ↻</button>
       </div>
-
-      <button class="btn-primary replay-btn" onclick="replayGift()">إعادة من البداية ↻</button>
     </div>
   </section>
 
   <script>
-    // اختياري: إذا تريد تحط رابط ملف MP3 جاهز لموسيقى معينة اكتب الرابط هنا
+    // اختياري: ضع رابط MP3 مباشر هنا إذا أردت أغنية محددة
     const CUSTOM_AUDIO_URL = "";
 
-    // ====== خلفية المطر الليلي ======
-    const rainCanvas = document.getElementById("rainCanvas");
-    const rCtx = rainCanvas.getContext("2d");
+    // ====== مطر + ألعاب نارية ======
+    const fxCanvas = document.getElementById("fxCanvas");
+    const ctx = fxCanvas.getContext("2d");
     let drops = [];
+    let sparks = [];
 
-    function resizeRain() {
-      rainCanvas.width = window.innerWidth;
-      rainCanvas.height = window.innerHeight;
-      const count = Math.min(180, Math.floor(rainCanvas.width / 5));
+    function resizeFx() {
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+      const count = Math.min(150, Math.floor(fxCanvas.width / 6));
       drops = Array.from({ length: count }, () => ({
-        x: Math.random() * rainCanvas.width,
-        y: Math.random() * rainCanvas.height,
-        len: Math.random() * 18 + 10,
-        speed: Math.random() * 7 + 7,
-        alpha: Math.random() * 0.35 + 0.12
+        x: Math.random() * fxCanvas.width,
+        y: Math.random() * fxCanvas.height,
+        len: Math.random() * 16 + 10,
+        speed: Math.random() * 6 + 6,
+        alpha: Math.random() * 0.28 + 0.1
       }));
     }
-    window.addEventListener("resize", resizeRain);
-    resizeRain();
+    window.addEventListener("resize", resizeFx);
+    resizeFx();
 
-    function drawRain() {
-      rCtx.clearRect(0, 0, rainCanvas.width, rainCanvas.height);
-      rCtx.lineWidth = 1.1;
-      for (const d of drops) {
-        rCtx.strokeStyle = `rgba(195, 215, 255, ${d.alpha})`;
-        rCtx.beginPath();
-        rCtx.moveTo(d.x, d.y);
-        rCtx.lineTo(d.x - 1.5, d.y + d.len);
-        rCtx.stroke();
-
-        d.y += d.speed;
-        d.x -= 0.6;
-        if (d.y > rainCanvas.height) {
-          d.y = -20;
-          d.x = Math.random() * rainCanvas.width;
-        }
+    function spawnFirework(x, y) {
+      const colors = ["#ffd166", "#ff6b8b", "#ffb3c6", "#ffffff"];
+      for (let i = 0; i < 24; i++) {
+        const angle = (Math.PI * 2 * i) / 24;
+        const speed = Math.random() * 2.9 + 1.2;
+        sparks.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          color: colors[i % colors.length]
+        });
       }
-      requestAnimationFrame(drawRain);
     }
-    drawRain();
 
-    // ====== موسيقى رومانسية (Web Audio / أو MP3 مخصص) ======
-    let audioCtx = null;
-    let musicTimer = null;
-    let htmlAudio = null;
-    let isPlaying = false;
+    setInterval(() => {
+      if (document.getElementById("finalScreen").classList.contains("active")) {
+        spawnFirework(
+          Math.random() * fxCanvas.width * 0.8 + fxCanvas.width * 0.1,
+          Math.random() * fxCanvas.height * 0.38 + 40
+        );
+      }
+    }, 1500);
 
-    const notes = [261.63, 329.63, 392.00, 493.88, 440.00, 392.00, 329.63, 293.66];
+    function drawFx() {
+      ctx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+
+      ctx.lineWidth = 1;
+      for (const d of drops) {
+        ctx.strokeStyle = `rgba(195, 215, 255, ${d.alpha})`;
+        ctx.beginPath();
+        ctx.moveTo(d.x, d.y);
+        ctx.lineTo(d.x - 1.2, d.y + d.len);
+        ctx.stroke();
+        d.y += d.speed;
+        d.x -= 0.5;
+        if (d.y > fxCanvas.height) { d.y = -20; d.x = Math.random() * fxCanvas.width; }
+      }
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const p = sparks[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.04;
+        p.life -= 0.022;
+        if (p.life <= 0) { sparks.splice(i, 1); continue; }
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(drawFx);
+    }
+    drawFx();
+
+    // ====== موسيقى رومانسية ======
+    let audioCtx = null, musicTimer = null, htmlAudio = null, isPlaying = false;
+    const notes = [261.63, 329.63, 392.00, 523.25, 493.88, 392.00, 329.63, 293.66];
     let noteIdx = 0;
 
     function playSoftNote(freq) {
@@ -446,15 +465,13 @@
       const gain = audioCtx.createGain();
       osc.type = "sine";
       osc.frequency.setValueAtTime(freq, now);
-
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.06, now + 0.15);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.1);
-
+      gain.gain.exponentialRampToValueAtTime(0.06, now + 0.16);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
       osc.start(now);
-      osc.stop(now + 2.2);
+      osc.stop(now + 2.3);
     }
 
     function startMusic() {
@@ -472,12 +489,8 @@
         if (!audioCtx) audioCtx = new AC();
         if (audioCtx.state === "suspended") audioCtx.resume();
         isPlaying = true;
-        playSoftNote(notes[noteIdx % notes.length]);
-        noteIdx++;
-        musicTimer = setInterval(() => {
-          playSoftNote(notes[noteIdx % notes.length]);
-          noteIdx++;
-        }, 1250);
+        playSoftNote(notes[noteIdx++ % notes.length]);
+        musicTimer = setInterval(() => playSoftNote(notes[noteIdx++ % notes.length]), 1250);
       }
       updateMusicUI();
     }
@@ -489,35 +502,26 @@
       updateMusicUI();
     }
 
-    function toggleMusic() {
-      if (isPlaying) stopMusic();
-      else startMusic();
-    }
+    function toggleMusic() { isPlaying ? stopMusic() : startMusic(); }
 
     function updateMusicUI() {
       document.getElementById("musicIcon").textContent = isPlaying ? "🔊" : "🔇";
       document.getElementById("musicLabel").textContent = isPlaying ? "الموسيقى شغالة" : "تشغيل الموسيقى";
     }
 
-    // ====== التنقل بين الشاشات ======
+    // ====== التنقل والقفل ======
     function showScreen(id) {
       document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
       document.getElementById(id).classList.add("active");
     }
 
-    // ====== التحقق من كلمة السر ======
     const acceptedAnswers = [
       "الورد", "ورد", "الورود", "ورود", "وردة", "ورده", "الوردة", "الورده",
       "rose", "roses", "flower", "flowers"
     ];
 
     function normalizeAr(str) {
-      return str
-        .trim()
-        .toLowerCase()
-        .replace(/[ًٌٍَُِّْ]/g, "")
-        .replace(/ة/g, "ه")
-        .replace(/\s+/g, " ");
+      return str.trim().toLowerCase().replace(/[ًٌٍَُِّْ]/g, "").replace(/ة/g, "ه").replace(/\s+/g, " ");
     }
 
     function checkAnswer() {
@@ -525,9 +529,7 @@
       const err = document.getElementById("errorMsg");
       const card = document.getElementById("lockCard");
       const val = normalizeAr(input.value);
-      const valid = acceptedAnswers.some(a => normalizeAr(a) === val);
-
-      if (valid) {
+      if (acceptedAnswers.some(a => normalizeAr(a) === val)) {
         err.textContent = "";
         startMusic();
         showScreen("scratchScreen");
@@ -547,14 +549,12 @@
     // ====== بطاقة الخدش ======
     const sCanvas = document.getElementById("scratchCanvas");
     const sCtx = sCanvas.getContext("2d");
-    let scratching = false;
-    let scratchDone = false;
+    let scratching = false, scratchDone = false;
 
     function initScratch() {
       scratchDone = false;
       sCanvas.classList.remove("cleared");
       document.getElementById("scratchPercent").textContent = "0%";
-
       const rect = sCanvas.parentElement.getBoundingClientRect();
       sCanvas.width = rect.width;
       sCanvas.height = rect.height;
@@ -567,13 +567,13 @@
       sCtx.fillStyle = grad;
       sCtx.fillRect(0, 0, sCanvas.width, sCanvas.height);
 
-      sCtx.fillStyle = "rgba(255, 255, 255, 0.85)";
+      sCtx.fillStyle = "rgba(255, 255, 255, 0.88)";
       sCtx.font = "700 18px Cairo, sans-serif";
       sCtx.textAlign = "center";
       sCtx.fillText("امسحي هنا بإصبعج 🤍", sCanvas.width / 2, sCanvas.height / 2 - 8);
       sCtx.font = "400 13px Cairo, sans-serif";
       sCtx.fillStyle = "#ffd166";
-      sCtx.fillText("حتى يظهر المكتوب لـ عذراء", sCanvas.width / 2, sCanvas.height / 2 + 22);
+      sCtx.fillText("معايدة 2027 تنتظر عذراء", sCanvas.width / 2, sCanvas.height / 2 + 22);
     }
 
     function getPos(e) {
@@ -589,23 +589,14 @@
       sCtx.beginPath();
       sCtx.arc(x, y, 28, 0, Math.PI * 2);
       sCtx.fill();
-      updateScratchPercent();
-    }
 
-    function updateScratchPercent() {
       const data = sCtx.getImageData(0, 0, sCanvas.width, sCanvas.height).data;
       let clearPixels = 0;
       const step = 16;
-      for (let i = 3; i < data.length; i += 4 * step) {
-        if (data[i] === 0) clearPixels++;
-      }
-      const total = data.length / (4 * step);
-      const pct = Math.min(100, Math.round((clearPixels / total) * 100));
+      for (let i = 3; i < data.length; i += 4 * step) if (data[i] === 0) clearPixels++;
+      const pct = Math.min(100, Math.round((clearPixels / (data.length / (4 * step))) * 100));
       document.getElementById("scratchPercent").textContent = pct + "%";
-
-      if (pct >= 62 && !scratchDone) {
-        revealNow();
-      }
+      if (pct >= 62 && !scratchDone) revealNow();
     }
 
     function revealNow() {
@@ -614,8 +605,16 @@
       document.getElementById("scratchPercent").textContent = "100%";
       sCanvas.classList.add("cleared");
       setTimeout(() => {
-        showScreen("letterScreen");
-        startLetterSequence();
+        showScreen("finalScreen");
+        setTimeout(() => {
+          document.getElementById("finalQuote").classList.add("show");
+          confetti({
+            particleCount: 120,
+            spread: 85,
+            origin: { y: 0.6 },
+            colors: ["#ff6b8b", "#ffd166", "#ffffff", "#ffb3c6"]
+          });
+        }, 120);
       }, 550);
     }
 
@@ -623,41 +622,17 @@
     sCanvas.addEventListener("pointermove", e => { if (scratching) scratchAt(e); });
     window.addEventListener("pointerup", () => { scratching = false; });
 
-    // ====== الرسالة والكتابة المتدرجة ======
-    const mainLetter =
-      "عذراء، تذكرين من كتلج نبقى بس أصدقاء؟ جنت أحاول أقنع نفسي لأن كل يوم وياج خلاني أحبج أكثر.";
-    let typeTimer = null;
-
-    function startLetterSequence() {
-      clearTimeout(typeTimer);
-      const el = document.getElementById("typedLetter");
-      const wish = document.getElementById("wishBox");
-      el.textContent = "";
-      wish.classList.remove("show");
-
-      let i = 0;
-      function step() {
-        if (i < mainLetter.length) {
-          el.textContent += mainLetter.charAt(i);
-          i++;
-          typeTimer = setTimeout(step, 55);
-        } else {
-          setTimeout(() => {
-            wish.classList.add("show");
-            confetti({
-              particleCount: 90,
-              spread: 75,
-              origin: { y: 0.65 },
-              colors: ["#ff6b8b", "#ffd166", "#ffffff", "#ffb3c6"]
-            });
-          }, 500);
-        }
-      }
-      step();
+    function copyGreeting() {
+      const text = "كل عام وانتِ بداية عامي الجديد ✨";
+      navigator.clipboard?.writeText(text).then(() => {
+        const btn = document.getElementById("copyBtn");
+        btn.textContent = "تم النسخ ✓";
+        setTimeout(() => (btn.textContent = "نسخ المعايدة 📋"), 1800);
+      });
     }
 
     function replayGift() {
-      clearTimeout(typeTimer);
+      document.getElementById("finalQuote").classList.remove("show");
       document.getElementById("answerInput").value = "";
       document.getElementById("errorMsg").textContent = "";
       showScreen("lockScreen");
