@@ -306,44 +306,6 @@ main{position:relative;z-index:3;width:min(760px,92%);margin:auto;padding:0 0 10
   box-shadow:0 0 12px var(--gold-glow);
 }
 
-#heart{
-  font-size:80px;
-  cursor:pointer;
-  user-select:none;
-  display:inline-block;
-  margin-top:20px;
-  text-shadow:0 0 30px #c97b9b88;
-  transition:transform .18s ease;
-  animation:heartBeat 1.4s ease-in-out infinite;
-}
-@keyframes heartBeat{
-  0%,100%{transform:scale(1)}
-  15%{transform:scale(1.12)}
-  30%{transform:scale(1)}
-  45%{transform:scale(1.08)}
-  60%{transform:scale(1)}
-}
-#heartCount{
-  font-family:'Amiri',serif;
-  font-size:18px;
-  color:var(--gold-light);
-  margin-top:14px;
-  min-height:26px;
-  letter-spacing:1px;
-}
-
-.love{
-  position:fixed;
-  font-size:22px;
-  pointer-events:none;
-  z-index:50;
-  animation:loveUp 2.6s cubic-bezier(.2,.8,.2,1) forwards;
-}
-@keyframes loveUp{
-  0%{opacity:1;transform:translate(0,0) scale(1)}
-  100%{opacity:0;transform:translate(var(--dx),-110vh) scale(1.5) rotate(var(--rot))}
-}
-
 .final-title{
   font-family:'Aref Ruqaa',serif;
   font-size:clamp(40px,10vw,64px);
@@ -599,18 +561,10 @@ main{position:relative;z-index:3;width:min(760px,92%);margin:auto;padding:0 0 10
       <img id="roseImg" src="20261230_091912.jpg" alt="وردة عذراء">
     </div>
     <p class="rose-caption" id="roseCaption"></p>
-    <button class="btn" id="nextRose">هناك شيءٌ آخر ♡</button>
+    <button class="btn" id="nextRose">الختام ✨</button>
   </section>
 
-  <!-- 5: القلب -->
-  <section class="scene">
-    <p class="hero-sub">اضغطي على القلب… ودعيه يخبركِ</p>
-    <div id="heart">❤️</div>
-    <p id="heartCount"></p>
-    <button class="btn" id="next3">الختام ✨</button>
-  </section>
-
-  <!-- 6: الختام -->
+  <!-- 5: الختام -->
   <section class="scene">
     <h2 class="final-title">
       <span>كل عام</span>
@@ -944,38 +898,6 @@ function typeRose(){
   setTimeout(tick, 500);
 }
 
-/* ===== القلب ===== */
-const heartMessages = [
-  'قلبٌ واحد… ينبضُ بكِ ♡',
-  'نبضتانِ… وكلُّهما لكِ ♡',
-  'ثلاثُ نبضات… وقلبي يزيدُ حبّاً ♡',
-  'أربعُ نبضات… وكلُّها تشتاق ♡',
-  'خمسُ نبضات… وحبُّكِ لا يُقاس ♡'
-];
-let hearts = 0;
-function heartPress(e){
-  hearts++;
-  const hEl = $('heart');
-  hEl.style.animation = 'none';
-  void hEl.offsetWidth;
-  hEl.style.animation = 'heartBeat 1.4s ease-in-out infinite';
-  const idx = Math.min(hearts - 1, heartMessages.length - 1);
-  $('heartCount').textContent = hearts > 5
-    ? `${hearts} نبضة… والحبُّ لا يُعدّ ♡`
-    : heartMessages[idx];
-  const x = e.clientX || window.innerWidth/2;
-  const y = e.clientY || window.innerHeight/2;
-  for(let i=0;i<2;i++){
-    const l = document.createElement('span');
-    l.className = 'love';
-    l.textContent = ['❤️','💕'][i];
-    l.style.cssText = `left:${x}px;top:${y}px;--dx:${(Math.random()-.5)*180}px;--rot:${(Math.random()-.5)*140}deg;animation-delay:${i*0.12}s;`;
-    document.body.append(l);
-    setTimeout(()=>l.remove(), 2800);
-  }
-}
-$('heart').onclick = heartPress;
-
 /* ===== الألعاب النارية ===== */
 function fireworks(){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
@@ -1021,8 +943,7 @@ $('start').onclick = () => {
 };
 $('next1').onclick = () => { show(2); setTimeout(typePoem, 300); };
 $('next2').onclick = () => { show(3); setTimeout(typeRose, 200); };
-$('nextRose').onclick = () => show(4);
-$('next3').onclick = () => { show(5); setTimeout(fireworks, 500); };
+$('nextRose').onclick = () => { show(4); setTimeout(fireworks, 500); };
 
 /* ===== السر ===== */
 let taps = 0, tapTimer;
@@ -1076,8 +997,6 @@ $('again').onclick = () => {
   $('poem').innerHTML = '';
   $('roseCaption').innerHTML = '';
   roseStarted = false;
-  hearts = 0;
-  $('heartCount').textContent = '';
   $('qText').textContent = 'ابتسمتي؟';
   $('askBtns').style.display = 'flex';
   $('noBtn').style.transform = 'none';
