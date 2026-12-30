@@ -259,6 +259,54 @@ main{position:relative;z-index:3;width:min(760px,92%);margin:auto;padding:0 0 10
 @keyframes verseIn{to{opacity:1;transform:none}}
 .verse.break{height:18px}
 
+/* ===== صورة الوردة ===== */
+#roseScene .rose-frame{
+  position:relative;
+  padding:10px;
+  border-radius:20px;
+  background:
+    linear-gradient(135deg,rgba(212,175,106,.35),rgba(212,175,106,.05));
+  box-shadow:
+    0 0 40px rgba(212,175,106,.25),
+    0 0 90px rgba(212,175,106,.15);
+  animation:roseFloat 5s ease-in-out infinite;
+  max-width:min(360px,80vw);
+}
+@keyframes roseFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+#roseScene .rose-frame img{
+  display:block;
+  width:100%;
+  border-radius:14px;
+  filter:saturate(1.05) contrast(1.03);
+  box-shadow:0 0 30px rgba(201,123,155,.35);
+}
+#roseScene .rose-caption{
+  font-family:'Aref Ruqaa',serif;
+  font-size:clamp(38px,10vw,58px);
+  color:#fff;
+  margin-top:32px;
+  min-height:70px;
+  line-height:1.4;
+  letter-spacing:2px;
+  text-shadow:
+    0 0 24px #fff8e0aa,
+    0 0 60px var(--gold-glow),
+    0 0 120px var(--gold),
+    0 0 200px rgba(201,123,155,.5);
+}
+#roseScene .rose-caption .cursor{
+  display:inline-block;
+  width:3px;height:1em;
+  background:var(--gold-glow);
+  margin-right:6px;
+  vertical-align:middle;
+  animation:blink 1s step-end infinite;
+  box-shadow:0 0 12px var(--gold-glow);
+}
+
 #heart{
   font-size:80px;
   cursor:pointer;
@@ -490,6 +538,7 @@ main{position:relative;z-index:3;width:min(760px,92%);margin:auto;padding:0 0 10
   #askBox{padding:20px 16px}
   #qText{font-size:20px}
   #secretHint{font-size:14px;padding:8px 14px}
+  #roseScene .rose-frame{max-width:78vw}
 }
 </style>
 </head>
@@ -507,6 +556,7 @@ main{position:relative;z-index:3;width:min(760px,92%);margin:auto;padding:0 0 10
 </div>
 
 <main>
+  <!-- 1: البداية -->
   <section class="scene on">
     <p class="hero-sub">إلى</p>
     <h1 class="hero-name" id="heroName">عذراء</h1>
@@ -530,18 +580,30 @@ main{position:relative;z-index:3;width:min(760px,92%);margin:auto;padding:0 0 10
     <button class="btn" id="start">افتحي الحكاية</button>
   </section>
 
+  <!-- 2: الرسالة -->
   <section class="scene">
     <p class="hero-sub" style="margin-bottom:20px">رسالة أولى</p>
     <div class="letter" id="letter"></div>
     <button class="btn" id="next1">هناك المزيد ♡</button>
   </section>
 
+  <!-- 3: الشعر -->
   <section class="scene">
     <p class="hero-sub" style="margin-bottom:24px">قصيدةٌ لكِ</p>
     <div class="poem" id="poem"></div>
     <button class="btn" id="next2">كلمةٌ أخيرة ♡</button>
   </section>
 
+  <!-- 4: الوردة = هاي انتِ -->
+  <section class="scene" id="roseScene">
+    <div class="rose-frame">
+      <img id="roseImg" src="rose.jpg" alt="وردة عذراء">
+    </div>
+    <p class="rose-caption" id="roseCaption"></p>
+    <button class="btn" id="nextRose">هناك شيءٌ آخر ♡</button>
+  </section>
+
+  <!-- 5: القلب -->
   <section class="scene">
     <p class="hero-sub">اضغطي على القلب… ودعيه يخبركِ</p>
     <div id="heart">❤️</div>
@@ -549,6 +611,7 @@ main{position:relative;z-index:3;width:min(760px,92%);margin:auto;padding:0 0 10
     <button class="btn" id="next3">الختام ✨</button>
   </section>
 
+  <!-- 6: الختام -->
   <section class="scene">
     <h2 class="final-title">
       <span>كل عام</span>
@@ -606,6 +669,7 @@ const $ = id => document.getElementById(id);
 const scenes = document.querySelectorAll('.scene');
 const TOTAL = scenes.length;
 
+/* ===== الستارة ===== */
 $('curtain').onclick = () => {
   $('curtain').classList.add('lift');
   setTimeout(() => $('curtain').style.display = 'none', 1600);
@@ -634,6 +698,7 @@ function burst(){
   }
 }
 
+/* ===== النجوم ===== */
 (function makeStars(){
   const container = $('stars');
   const frag = document.createDocumentFragment();
@@ -656,6 +721,7 @@ function burst(){
   container.append(frag);
 })();
 
+/* ===== الغبار ===== */
 (function makeDust(){
   const frag = document.createDocumentFragment();
   for(let i=0;i<12;i++){
@@ -672,6 +738,7 @@ function burst(){
   document.body.append(frag);
 })();
 
+/* ===== الورود الطائرة ===== */
 (function makeFlowers(){
   const emojis = ['🌸','🌷','🌹','💮','🌺'];
   const frag = document.createDocumentFragment();
@@ -690,6 +757,7 @@ function burst(){
   document.body.append(frag);
 })();
 
+/* ===== الشهب ===== */
 function shootingStar(){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const s = document.createElement('div');
@@ -706,6 +774,7 @@ function shootingStar(){
 setInterval(shootingStar, 6000);
 setTimeout(shootingStar, 1500);
 
+/* ===== العدّاد ===== */
 const NY = new Date(2027, 0, 1, 0, 0, 0).getTime();
 let nyDone = false;
 let lastSec = -1;
@@ -741,6 +810,7 @@ function updateCountdown(){
   setNum('cdS', s % 60);
 }
 
+/* ===== الموسيقى ===== */
 let ctx, musicInterval, step=0, isMusicOn=false;
 function initAudio(){
   if(!ctx) ctx = new (window.AudioContext||window.webkitAudioContext)();
@@ -789,6 +859,7 @@ function stopMusic(){
 }
 $('mute').onclick = () => isMusicOn ? stopMusic() : startMusic();
 
+/* ===== الرسالة ===== */
 const letterText = `عذراء…
 لا أعرفُ من أين أبدأ،
 لكنّي أعرفُ أنّكِ تستحقّينَ كلَّ كلمةٍ جميلة.
@@ -824,6 +895,7 @@ function typeLetter(el, text, speed=38){
   tick();
 }
 
+/* ===== الشعر ===== */
 const verses = [
   "عيناكِ ليلٌ… هادئُ الأنوارِ",
   "وحكايةٌ تخفى على السُّمّارِ",
@@ -849,6 +921,31 @@ function typePoem(){
   p.append(frag);
 }
 
+/* ===== الوردة: «هاي انتِ» ===== */
+const roseText = 'هاي انتِ 🌹';
+let roseStarted = false;
+function typeRose(){
+  if(roseStarted) return;
+  roseStarted = true;
+  const el = $('roseCaption');
+  el.innerHTML = '';
+  let i = 0;
+  const cursor = document.createElement('span');
+  cursor.className = 'cursor';
+  el.append(cursor);
+  const tick = () => {
+    if(i < roseText.length){
+      cursor.insertAdjacentText('beforebegin', roseText[i++]);
+      setTimeout(tick, 140);
+    } else {
+      cursor.remove();
+      burst();
+    }
+  };
+  setTimeout(tick, 500);
+}
+
+/* ===== القلب ===== */
 const heartMessages = [
   'قلبٌ واحد… ينبضُ بكِ ♡',
   'نبضتانِ… وكلُّهما لكِ ♡',
@@ -880,6 +977,7 @@ function heartPress(e){
 }
 $('heart').onclick = heartPress;
 
+/* ===== الألعاب النارية ===== */
 function fireworks(){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   for(let b=0;b<4;b++){
@@ -905,6 +1003,7 @@ function fireworks(){
   }
 }
 
+/* ===== التهيئة ===== */
 let countdownTimer = null;
 function initAll(){
   $('mute').style.display = 'flex';
@@ -916,14 +1015,17 @@ function initAll(){
   if(!countdownTimer) countdownTimer = setInterval(updateCountdown, 1000);
 }
 
+/* ===== الأزرار ===== */
 $('start').onclick = () => {
   show(1);
   setTimeout(()=>typeLetter($('letter'), letterText, 38), 300);
 };
 $('next1').onclick = () => { show(2); setTimeout(typePoem, 300); };
-$('next2').onclick = () => show(3);
-$('next3').onclick = () => { show(4); setTimeout(fireworks, 500); };
+$('next2').onclick = () => { show(3); setTimeout(typeRose, 200); };
+$('nextRose').onclick = () => show(4);
+$('next3').onclick = () => { show(5); setTimeout(fireworks, 500); };
 
+/* ===== السر ===== */
 let taps = 0, tapTimer;
 $('heroName').onclick = () => {
   clearTimeout(tapTimer);
@@ -933,6 +1035,7 @@ $('heroName').onclick = () => {
 };
 $('closeSecret').onclick = () => $('secret').hidden = true;
 
+/* ===== السؤال الأخير ===== */
 let noCount = 0;
 const noTexts = ['لا', 'متأكدة؟', 'فكري مرة ثانية', 'لا لا لا', 'خلاص استسلمي 😅'];
 const yesMessages = [
@@ -967,10 +1070,13 @@ $('yesBtn').onclick = () => {
   burst();
 };
 
+/* ===== من البداية ===== */
 $('again').onclick = () => {
   show(0);
   $('letter').innerHTML = '';
   $('poem').innerHTML = '';
+  $('roseCaption').innerHTML = '';
+  roseStarted = false;
   hearts = 0;
   $('heartCount').textContent = '';
   $('qText').textContent = 'ابتسمتي؟';
